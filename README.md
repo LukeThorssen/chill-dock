@@ -18,6 +18,10 @@ A little Dock icon shows up in your menu bar. You're done.
 
 ## The menu
 
+It lives in your menu bar. That's the whole thing.
+
+<img src="docs/menu.svg" width="348" alt="The Chill Dock menu in the menu bar: a list of screens to keep the Dock on, Lock Dock, Open at Login and Quit Chill Dock">
+
 - **Pick a screen.** Your laptop screen is the default.
 - **Lock Dock.** Untick it when you want the Dock to roam free again.
 - **Open at Login.** On from the start. Untick it if you'd rather not.

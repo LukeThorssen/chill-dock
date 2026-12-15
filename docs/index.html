@@ -105,6 +105,13 @@
   .card h3 { font: 600 20px var(--round); margin: 0 0 6px; }
   .card p { color: var(--muted); font-size: 16px; margin: 0; }
 
+  .split { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+  .split img { display: block; width: 348px; max-width: 100%; height: auto; border-radius: 20px; box-shadow: 0 24px 50px -24px rgba(0,0,0,.45); }
+  @media (max-width: 720px) {
+    .split { grid-template-columns: 1fr; gap: 28px; }
+    .split img { margin: 0 auto; }
+  }
+
   .quiet {
     background: var(--card); border: 1px solid var(--line); border-radius: 28px;
     padding: clamp(32px, 6vw, 60px); text-align: center;
@@ -208,6 +215,14 @@
         <p>It lives in the menu bar, opens at login and keeps quiet.</p>
       </div>
     </div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>It lives up here</h2>
+      <p class="muted">Click the little Dock icon in your menu bar and pick a screen. That's the whole menu. No windows, no settings, no Dock icon of its own.</p>
+    </div>
+    <img src="menu.svg" width="348" height="352" alt="The Chill Dock menu in the menu bar: a list of screens to keep the Dock on, Lock Dock, Open at Login and Quit Chill Dock">
   </section>
 
   <section>

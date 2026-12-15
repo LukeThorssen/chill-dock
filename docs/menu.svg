@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 352" width="348" height="352" role="img" aria-label="The Chill Dock menu: pick a screen, Lock Dock, Open at Login, Quit">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#1f4b48"/>
+      <stop offset="0.55" stop-color="#5f7a64"/>
+      <stop offset="1" stop-color="#d79a6c"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="round"><rect width="348" height="352" rx="20"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <rect width="348" height="352" fill="url(#wall)"/>
+
+    <!-- menu bar -->
+    <rect width="348" height="38" fill="#000" fill-opacity="0.28"/>
+
+    <!-- Chill Dock icon, highlighted -->
+    <rect x="30" y="5" width="46" height="28" rx="8" fill="#fff" fill-opacity="0.22"/>
+    <rect x="42" y="11" width="22" height="16" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/>
+    <rect x="47" y="21.5" width="12" height="2.6" rx="1.3" fill="#fff"/>
+
+    <!-- wifi -->
+    <g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" transform="translate(100 12)">
+      <path d="M0 5 A13 13 0 0 1 18 5"/>
+      <path d="M3.5 9 A8 8 0 0 1 14.5 9"/>
+      <circle cx="9" cy="13.5" r="1.2" fill="#fff" stroke="none"/>
+    </g>
+
+    <!-- battery -->
+    <rect x="136" y="13" width="24" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity="0.8" stroke-width="1.3"/>
+    <rect x="138.5" y="15.5" width="16" height="7" rx="1.8" fill="#fff"/>
+    <rect x="161.5" y="17" width="1.8" height="4" rx="0.9" fill="#fff" fill-opacity="0.8"/>
+
+    <text x="182" y="24" fill="#fff" font-size="14" font-weight="500">Tue 9:41 AM</text>
+
+    <!-- the menu -->
+    <g filter="url(#shadow)">
+      <rect x="24" y="46" width="300" height="278" rx="12" fill="#2a2e30" fill-opacity="0.96"/>
+      <rect x="24.5" y="46.5" width="299" height="277" rx="11.5" fill="none" stroke="#fff" stroke-opacity="0.14"/>
+    </g>
+
+    <g font-size="15" fill="#f2f2f2">
+      <text x="56" y="79" fill="#8b9094">Keep Dock On</text>
+
+      <path d="M37 106 l4 4.5 l8 -10" fill="none" stroke="#f2f2f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="56" y="111">Built-in Retina Display</text>
+      <text x="56" y="143">Studio Display</text>
+      <text x="56" y="175">DELL U2723QE</text>
+
+      <rect x="38" y="193" width="272" height="1" fill="#fff" fill-opacity="0.14"/>
+
+      <path d="M37 216 l4 4.5 l8 -10" fill="none" stroke="#f2f2f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="56" y="221">Lock Dock</text>
+      <path d="M37 248 l4 4.5 l8 -10" fill="none" stroke="#f2f2f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="56" y="253">Open at Login</text>
+
+      <rect x="38" y="271" width="272" height="1" fill="#fff" fill-opacity="0.14"/>
+
+      <text x="56" y="301">Quit Chill Dock</text>
+      <text x="306" y="301" fill="#8b9094" text-anchor="end">⌘Q</text>
+    </g>
+  </g>
+</svg>
