@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chill Dock</title>
+<meta name="description" content="A tiny free Mac app that keeps your Dock on the screen you choose. No tracking, no nothing.">
+<meta property="og:title" content="Chill Dock">
+<meta property="og:description" content="A tiny free Mac app that keeps your Dock on the screen you choose. No tracking, no nothing.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='28' height='22' rx='5' fill='%23f3efe6' stroke='%231d2a2a' stroke-width='2'/%3E%3Crect x='8' y='19' width='16' height='4' rx='2' fill='%231f8a70'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f2ea;
+    --card: #fffdf8;
+    --ink: #1d2a2a;
+    --muted: #5f6b68;
+    --line: #e4ddcf;
+    --accent: #1f8a70;
+    --accent-ink: #ffffff;
+    --sky-1: #bfe3d6;
+    --sky-2: #f7d9b8;
+    --frame: #1d2a2a;
+    --ghost: #b9b2a5;
+    --round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141a1a;
+      --card: #1b2323;
+      --ink: #eef1ec;
+      --muted: #9aa6a2;
+      --line: #2a3434;
+      --accent: #3fc29c;
+      --accent-ink: #0d1a16;
+      --sky-1: #24504a;
+      --sky-2: #5a4030;
+      --frame: #d9ded9;
+      --ghost: #56625f;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 18px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; }
+  .mark { display: flex; align-items: center; gap: 10px; font: 600 18px var(--round); text-decoration: none; }
+  .mark svg { width: 26px; height: 26px; }
+  nav .gh { font-size: 15px; color: var(--muted); text-decoration: none; }
+  nav .gh:hover { color: var(--ink); }
+
+  .hero { text-align: center; padding: 48px 0 24px; }
+  h1 {
+    font: 700 clamp(52px, 10vw, 92px)/1 var(--round);
+    letter-spacing: -0.03em;
+    margin: 0 0 20px;
+  }
+  .lede { font-size: clamp(19px, 2.6vw, 23px); color: var(--muted); max-width: 30em; margin: 0 auto 36px; text-wrap: balance; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: 600 18px var(--round);
+    text-decoration: none;
+    padding: 16px 30px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px -10px var(--accent);
+    transition: transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .fine { font-size: 14px; color: var(--muted); margin-top: 16px; }
+
+  .scene { margin: 56px auto 0; max-width: 760px; }
+  .scene svg { width: 100%; height: auto; display: block; }
+  .frame { fill: none; stroke: var(--frame); stroke-width: 4; stroke-linejoin: round; }
+  .solid { fill: var(--frame); }
+  .ghost { stroke: var(--ghost); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; fill: none; }
+  .caption { text-align: center; font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+  section { padding: 88px 0 0; }
+  h2 { font: 700 clamp(30px, 4.5vw, 42px)/1.15 var(--round); letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; }
+  .center { text-align: center; }
+  .center p { max-width: 34em; margin-left: auto; margin-right: auto; }
+  p { margin: 0 0 16px; }
+  .muted { color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 40px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+  .card .num {
+    display: inline-grid; place-items: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-ink);
+    font: 700 16px var(--round); margin-bottom: 14px;
+  }
+  .card h3 { font: 600 20px var(--round); margin: 0 0 6px; }
+  .card p { color: var(--muted); font-size: 16px; margin: 0; }
+
+  .quiet {
+    background: var(--card); border: 1px solid var(--line); border-radius: 28px;
+    padding: clamp(32px, 6vw, 60px); text-align: center;
+  }
+  .quiet .big { font: 700 clamp(36px, 6vw, 56px)/1.05 var(--round); letter-spacing: -0.03em; margin-bottom: 18px; }
+  .nopes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 26px 0 22px; padding: 0; list-style: none; }
+  .nopes li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; font-size: 15px; color: var(--muted); }
+  .nopes li::before { content: "\2715"; margin-right: 8px; color: var(--accent); font-size: 12px; }
+
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 32px 0 0; max-width: 620px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 26px 54px; }
+  ol.steps li::before {
+    content: counter(s);
+    position: absolute; left: 0; top: -2px;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 2px solid var(--accent); color: var(--accent);
+    display: grid; place-items: center; font: 700 16px var(--round);
+  }
+  kbd, code { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--line); padding: 2px 7px; border-radius: 6px; }
+
+  footer { padding: 100px 0 56px; text-align: center; color: var(--muted); font-size: 15px; }
+  footer a { color: var(--muted); }
+  footer .sep { margin: 0 10px; opacity: .5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <a class="mark" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="22" rx="5" fill="var(--card)" stroke="var(--frame)" stroke-width="2"/><rect x="8" y="19" width="16" height="4" rx="2" fill="var(--accent)"/></svg>
+      Chill Dock
+    </a>
+    <a class="gh" href="https://github.com/LukeThorssen/chill-dock">GitHub</a>
+  </nav>
+
+  <header class="hero">
+    <h1>Chill Dock</h1>
+    <p class="lede">Your Dock stays on the screen you pick. No more chasing it across monitors.</p>
+    <a class="btn" href="https://github.com/LukeThorssen/chill-dock/releases/latest/download/ChillDock.zip">Download for Mac</a>
+    <p class="fine">Free. macOS 13 or later. Apple silicon and Intel. Under 100 KB.</p>
+
+    <div class="scene">
+      <svg viewBox="0 0 760 262" role="img" aria-label="Three screens. The Dock sits on the laptop in the middle. The other two screens are Dock-free.">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--sky-1)"/>
+            <stop offset="1" stop-color="var(--sky-2)"/>
+          </linearGradient>
+        </defs>
+
+        <!-- left monitor -->
+        <rect x="14" y="20" width="250" height="160" rx="14" fill="url(#sky)"/>
+        <rect x="14" y="20" width="250" height="160" rx="14" class="frame"/>
+        <line x1="84" y1="164" x2="194" y2="164" class="ghost"/>
+        <path d="M128 182 L122 222 H156 L150 182" class="frame"/>
+        <rect x="104" y="222" width="70" height="6" rx="3" class="solid"/>
+
+        <!-- right monitor -->
+        <rect x="496" y="20" width="250" height="160" rx="14" fill="url(#sky)"/>
+        <rect x="496" y="20" width="250" height="160" rx="14" class="frame"/>
+        <line x1="566" y1="164" x2="676" y2="164" class="ghost"/>
+        <path d="M610 182 L604 222 H638 L632 182" class="frame"/>
+        <rect x="586" y="222" width="70" height="6" rx="3" class="solid"/>
+
+        <!-- laptop -->
+        <rect x="280" y="100" width="200" height="130" rx="12" fill="url(#sky)"/>
+        <rect x="280" y="100" width="200" height="130" rx="12" class="frame"/>
+        <path d="M262 236 H498 L488 252 H272 Z" class="solid"/>
+
+        <!-- the dock -->
+        <rect x="318" y="200" width="124" height="22" rx="8" fill="var(--card)" stroke="var(--frame)" stroke-width="2.5"/>
+        <circle cx="336" cy="211" r="6" fill="#1f8a70"/>
+        <circle cx="358" cy="211" r="6" fill="#f2a541"/>
+        <circle cx="380" cy="211" r="6" fill="#e5615c"/>
+        <circle cx="402" cy="211" r="6" fill="#4d7fd9"/>
+        <circle cx="424" cy="211" r="6" fill="#9b6ad6"/>
+      </svg>
+      <p class="caption">Three screens, one Dock, zero drama.</p>
+    </div>
+  </header>
+
+  <section class="center">
+    <h2>The Dock that wanders</h2>
+    <p class="muted">You nudge the mouse to the bottom of the wrong screen and the Dock packs its bags and moves over there. Again. Chill Dock tells it to stay.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>Pick a screen</h3>
+        <p>Your laptop is the default. Pick any screen from the menu bar.</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>That's it</h3>
+        <p>The Dock stays put. Mouse around wherever you like.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>Forget about it</h3>
+        <p>It lives in the menu bar, opens at login and keeps quiet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="quiet">
+      <div class="big">No tracking,<br>no nothing.</div>
+      <p class="muted" style="max-width:32em;margin:0 auto">Chill Dock has zero network code. It can't phone home because it doesn't know the number.</p>
+      <ul class="nopes">
+        <li>Analytics</li>
+        <li>Accounts</li>
+        <li>Update checker</li>
+        <li>Internet</li>
+      </ul>
+      <p class="muted" style="margin:0">The whole app is <a href="https://github.com/LukeThorssen/chill-dock/blob/main/Sources/main.swift">one Swift file</a>. Have a look.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Setup</h2>
+    <ol class="steps">
+      <li><strong>Download and unzip.</strong> Drag Chill Dock into Applications.</li>
+      <li><strong>Open it.</strong> macOS will grumble because it's not from the App Store. Go to System Settings &gt; Privacy &amp; Security, scroll down and click Open Anyway.</li>
+      <li><strong>Allow Accessibility</strong> when it asks. That's how it keeps an eye on the mouse.</li>
+    </ol>
+    <p class="muted">A little Dock icon shows up in your menu bar. You're done.</p>
+  </section>
+
+  <section>
+    <h2>How does it work?</h2>
+    <p class="muted" style="max-width:36em">macOS moves the Dock when your cursor hits the bottom edge of a screen. Chill Dock keeps the cursor one pixel short of that edge on every screen except yours. One pixel. You won't feel it. Dock on the left or right? Same deal.</p>
+  </section>
+
+  <footer>
+    <a href="https://github.com/LukeThorssen/chill-dock">GitHub</a><span class="sep">/</span><a href="https://github.com/LukeThorssen/chill-dock/releases">Releases</a><span class="sep">/</span>MIT License
+    <p style="margin-top:14px">Made by Luke Thorssen. Free and open source.</p>
+  </footer>
+
+</div>
+</body>
+</html>
