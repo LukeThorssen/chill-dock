@@ -24,6 +24,10 @@ lipo -create -output "$APP/Contents/MacOS/$EXE" "build/$EXE-arm64" "build/$EXE-x
 rm "build/$EXE-arm64" "build/$EXE-x86_64"
 
 cp Info.plist "$APP/Contents/Info.plist"
+# The release workflow passes VERSION from the git tag (v1.2.3 -> 1.2.3).
+if [[ -n "${VERSION:-}" ]]; then
+  /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$APP/Contents/Info.plist"
+fi
 codesign --force -s - "$APP"
 ditto -c -k --norsrc --noextattr --keepParent "$APP" build/ChillDock.zip
 
